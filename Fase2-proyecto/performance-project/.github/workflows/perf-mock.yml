@@ -1,0 +1,37 @@
+
+name: Performance CI (mock)
+on:
+  workflow_dispatch:
+
+jobs:
+  mock-and-k6:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Start mock server
+        run: |
+          node mock-server/server.js &
+          sleep 2
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run Smoke (mock, 201 strict)
+        env:
+          BASE_URL: http://localhost:3000
+          API_PATH: /automation-practice-form
+          VU: 5
+          DURATION: 60s
+          SCENARIO: smoke
+          THRESH_P95_MS: 300
+          THRESH_ERRORS: 1
+          EXPECT_RANGE: 201-201
+        run: |
+          k6 run src/main.js

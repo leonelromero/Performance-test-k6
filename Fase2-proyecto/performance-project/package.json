@@ -1,0 +1,9 @@
+{
+  "name": "performance-project-demoqa-dual",
+  "version": "1.0.0",
+  "description": "k6 apuntando a demoqa y mock opcional con CI dual",
+  "scripts": {
+    "mock": "node mock-server/server.js"
+  },
+  "license": "MIT"
+}
